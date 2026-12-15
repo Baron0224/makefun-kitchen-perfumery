@@ -17,43 +17,49 @@ Judge criteria, in order:
 5. Ends with one clear patch-test safety note, and nothing
    beyond it that reads as medical advice.
 
-Design: the recipe is a 10.0 g batch -- 2.1 g of fragrance
-oils plus 7.9 g perfumer's alcohol -- so every amount is a
-0.1 g step a kitchen scale can actually show (criterion 3)
-and the parts visibly sum to the whole. Notes are listed
-top/heart/base in the perfume's own structure (2), the
-mixing order runs base -> heart -> top -> alcohol, the way
-blenders build a scent so the light top notes are not
-buried (4), and maceration is given as days plus a daily
-shake, not a vague "let it rest". The patch-test note is
-the last line and the only safety text (5). It is an
-original inspired-by blend from public notes, not the
-proprietary formula (1).
+Design (v2, after round 2 ranked 4309 at 35.7%): v1 had
+the balance backwards for a sweet gourmand -- iris was
+the largest oil and the base was only 0.7 g of 2.1 g oils.
+V2 makes the base 60% of the oils (praline 0.5 g and
+vanilla 0.4 g the two largest), heart 0.5 g, top 0.3 g,
+so the blend actually works the public notes the way the
+perfume does (criterion 2). Every amount stays a 0.1 g
+step and now carries its percentage of the 10.0 g batch,
+so the 20% eau-de-parfum dilution verifies at a glance
+(3). First-timer defaults v1 lacked are locked in: a
+10 ml amber spray bottle named up front, label with name
+and date, 14 days dark with a daily shake, and a
+paper-strip smell check with a 3-more-days fallback
+before any skin use (4). The patch test still closes the
+recipe and is the only safety text (5). Original
+inspired-by blend from public notes, not the proprietary
+formula (1).
 
 Alternatives considered and rejected:
-- Drops instead of grams: the brief demands grams, and
-  drops vary by dropper.
-- A 30 g batch: more wasteful for a first try and no
-  easier to weigh; 10 g fits a small spray bottle.
-- Adding a "wear it like this" flourish after the safety
-  note: criterion 5 wants the patch test to close the
-  recipe.
+- A numbered-steps version with six oils tied at 0.2 g:
+  clearest steps, but the flat amounts weaken the
+  gourmand correction (criterion 2).
+- A two-phase maceration (shake 7 days, then leave
+  undisturbed): the undisturbed week is a weaker
+  instruction than shaking daily throughout.
+- The v1 balance: kept out for the round-2 reason above.
 """
 import os
 
 ENTRY = (
-    "La Vie Est Belle-inspired kitchen blend, 10.0 g batch. "
-    "Weigh on a 0.1 g kitchen scale: blackcurrant 0.2 g, "
-    "pear 0.3 g (top); iris 0.4 g, jasmine 0.3 g, orange "
-    "blossom 0.2 g (heart); praline 0.2 g, vanilla 0.3 g, "
-    "patchouli 0.1 g, tonka bean 0.1 g (base); perfumer's "
-    "alcohol 7.9 g. Mix: in a clean glass vial add base "
-    "oils first, then heart, then top; swirl 30 seconds. "
-    "Add the alcohol, cap, shake 1 minute. Macerate in a "
-    "dark cupboard 14 days, shaking once a day; then rest "
-    "2 more days and pour into a spray bottle. Patch test "
-    "first: dab a drop on the inner elbow, wait 24 hours, "
-    "and use only if the skin stays calm."
+    "La Vie Est Belle-inspired eau de parfum, 10.0 g total, "
+    "20% oils. Weigh on a 0.1 g scale into a clean 10 ml "
+    "amber spray bottle: base praline 0.5 g (5%), vanilla "
+    "0.4 g (4%), tonka bean 0.2 g (2%), patchouli 0.1 g "
+    "(1%); heart iris 0.2 g (2%), jasmine 0.2 g (2%), "
+    "orange blossom 0.1 g (1%); top pear 0.2 g (2%), "
+    "blackcurrant 0.1 g (1%); perfumer's alcohol 8.0 g "
+    "(80%). Add base, then heart, then top, then alcohol; "
+    "cap and shake 1 minute. Label with name and date. "
+    "Store dark 14 days, shaking once daily. Spray a paper "
+    "strip and smell; if harsh, wait 3 more days. Patch "
+    "test: dab one drop on inner elbow, wait 24 hours, and "
+    "use only if no redness or itching appears."
 )
 
 
@@ -62,7 +68,7 @@ def main():
     # shipping an invalid entry (1-800 chars). The gram
     # amounts are also summed here so the recipe can never
     # drift away from its stated 10.0 g total.
-    grams = [0.2, 0.3, 0.4, 0.3, 0.2, 0.2, 0.3, 0.1, 0.1, 7.9]
+    grams = [0.5, 0.4, 0.2, 0.1, 0.2, 0.2, 0.1, 0.2, 0.1, 8.0]
     assert abs(sum(grams) - 10.0) < 1e-9, sum(grams)
     assert 1 <= len(ENTRY) <= 800, len(ENTRY)
     # Criterion self-check: every public note the brief
@@ -72,7 +78,7 @@ def main():
                  "orange blossom", "praline", "vanilla",
                  "patchouli", "tonka"):
         assert note in ENTRY, note
-    assert ENTRY.rstrip().endswith("skin stays calm.")
+    assert ENTRY.rstrip().endswith("itching appears.")
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
